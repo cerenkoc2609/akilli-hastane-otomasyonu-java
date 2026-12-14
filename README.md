@@ -1,8 +1,8 @@
 # Akıllı Hastane - Triyaj ve Hasta Güvenliği Otomasyonu
 
-BLP 203 Nesne Tabanlı Programlama dersi proje ödevi
-Öğretim Görevlisi: Öğr. Gör. Hasan BALCI
-5. Grup: Ceren Koç (Grup Başkanı), İdil Derin Yarçın, Muhammed Furkan Gençkurt
+- **Ders:** BLP 203 Nesne Tabanlı Programlama
+- **Öğretim Görevlisi:** Öğr. Gör. Hasan BALCI
+- **5. Grup:** Ceren Koç (Grup Başkanı), İdil Derin Yarçın, Muhammed Furkan Gençkurt
 
 ## Proje Hakkında
 

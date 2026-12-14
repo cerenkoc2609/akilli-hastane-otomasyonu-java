@@ -66,6 +66,9 @@ public abstract class Hasta extends Kisi {
     }
 
     public void kronikDurumEkle(String kronikDurum) {
+        if (kronikDurum.equals(RiskEtiketi.HAMILELIK) && cinsiyet.equals(Cinsiyet.ERKEK)) {
+            throw new IllegalArgumentException("Erkek hastaya hamilelik eklenemez!");
+        }
         if (!kronikDurumlar.contains(kronikDurum)) {
             kronikDurumlar.add(kronikDurum);
         }

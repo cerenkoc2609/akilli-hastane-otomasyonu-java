@@ -147,6 +147,14 @@ public class SistemTestleri {
             sonuc(true, "Geçersiz cinsiyet reddedilmeli", e.getMessage());
         }
 
+        Hasta erkekHasta = new YetiskinHasta(1, "Ali", "Test", TC1, 30, Cinsiyet.ERKEK, "Karın ağrısı", normalVital());
+        try {
+            erkekHasta.kronikDurumEkle(RiskEtiketi.HAMILELIK);
+            sonuc(false, "Erkek hastaya hamilelik eklenememeli", "Hamilelik eklendi!");
+        } catch (IllegalArgumentException e) {
+            sonuc(true, "Erkek hastaya hamilelik eklenememeli", e.getMessage());
+        }
+
         try {
             new VitalBulgular(50.0, 80, 98, 0);
             sonuc(false, "İmkansız ateş reddedilmeli (50 °C)", "Hata oluşmadı!");

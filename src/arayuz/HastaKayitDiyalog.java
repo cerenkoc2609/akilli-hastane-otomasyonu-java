@@ -116,7 +116,7 @@ public class HastaKayitDiyalog extends JDialog {
         poliklinikDegisti();
     }
 
-    // ---------------- Form kartları ----------------
+    // Form kartları
 
     private KartPanelTasarimi kimlikKartiOlustur() {
         KartPanelTasarimi kart = new KartPanelTasarimi(16);
@@ -262,7 +262,7 @@ public class HastaKayitDiyalog extends JDialog {
         return panel;
     }
 
-    // ---------------- Kapasite kontrolü (Modül 2) ----------------
+    // Kapasite kontrolü (Modül 2)
 
     // Poliklinik listesindeki örnek şikayetler
     private String ornekSikayetler(String poliklinikAdi) {
@@ -310,7 +310,7 @@ public class HastaKayitDiyalog extends JDialog {
         }
     }
 
-    // ---------------- Klavye kuralları ----------------
+    // Klavye kuralları
 
     // Kutuya yazılabilecek karakterleri ve en fazla uzunluğu sınırlar
     private void klavyeKuraliEkle(MetinKutusuTasarimi alan, String tur, int enFazla) {
@@ -353,7 +353,7 @@ public class HastaKayitDiyalog extends JDialog {
         });
     }
 
-    // ---------------- Kaydetme ve hata kontrolü ----------------
+    // Kaydetme ve hata kontrolü
 
     private boolean metinAlanlariGecerliMi() {
         if (!Dogrulama.sadeceHarfMi(txtAd.getText()) || txtAd.getText().trim().length() < 2) {
@@ -484,7 +484,7 @@ public class HastaKayitDiyalog extends JDialog {
         return kaydedilenHasta;
     }
 
-    // ---------------- Yerleşim yardımcıları ----------------
+    // Yerleşim yardımcıları
 
     private void bolumBasligiEkle(JPanel panel, int satir, String metin) {
         GridBagConstraints gbc = new GridBagConstraints();

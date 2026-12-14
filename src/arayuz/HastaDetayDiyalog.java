@@ -67,7 +67,7 @@ public class HastaDetayDiyalog extends JDialog {
         icerik.add(alt, BorderLayout.SOUTH);
     }
 
-    // ---------------- Rapor ----------------
+    // Rapor
 
     private void raporOlustur(Hasta h) {
         TriyajSonucu sonuc = h.getTriyajSonucu();

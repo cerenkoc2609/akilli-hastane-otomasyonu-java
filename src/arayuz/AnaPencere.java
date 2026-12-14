@@ -96,7 +96,7 @@ public class AnaPencere extends JFrame {
         durumGuncelle("Hoş geldiniz, " + kullaniciAdi + " (" + rol + ").", Tema.METIN_IKINCIL);
     }
 
-    // ---------------- Sol menü ----------------
+    // Sol menü
 
     private JPanel solMenuOlustur() {
         JPanel menu = new JPanel();
@@ -193,7 +193,7 @@ public class AnaPencere extends JFrame {
         return buton;
     }
 
-    // ---------------- Ana içerik ----------------
+    // Ana içerik
 
     private JPanel anaIcerikOlustur() {
         JPanel icerik = new JPanel(new BorderLayout(0, 16));
@@ -377,7 +377,7 @@ public class AnaPencere extends JFrame {
         return null;
     }
 
-    // ---------------- Verileri ekrana yansıtma ----------------
+    // Verileri ekrana yansıtma
 
     private void verileriYenile() {
         int kirmiziBekleyen = yonetici.kirmiziAlanBekleyenSayisi();
@@ -522,7 +522,7 @@ public class AnaPencere extends JFrame {
         }
     }
 
-    // ---------------- Buton işlemleri ----------------
+    // Buton işlemleri
 
     private void yeniHastaKaydi() {
         HastaKayitDiyalog pencere = new HastaKayitDiyalog(this, yonetici);

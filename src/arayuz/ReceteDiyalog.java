@@ -67,7 +67,7 @@ public class ReceteDiyalog extends JDialog {
         listeyiYenile();
     }
 
-    // ---------------- Bileşenler ----------------
+    // Bileşenler
 
     private KartPanelTasarimi hastaKartiOlustur() {
         KartPanelTasarimi kart = new KartPanelTasarimi(16);
@@ -184,7 +184,7 @@ public class ReceteDiyalog extends JDialog {
         return butonlar;
     }
 
-    // ---------------- İşlemler ----------------
+    // İşlemler
 
     private void ilacEkle() {
         Ilac secilenIlac = katalog.get(cmbIlac.getSelectedIndex());

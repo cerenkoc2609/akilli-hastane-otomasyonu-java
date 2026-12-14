@@ -48,7 +48,7 @@ public class HastaneYoneticisi {
                 + personeller.size() + " personel.");
     }
 
-    // ---------------- Hasta kabul ----------------
+    // Hasta kabul
 
     public int siradakiHastaNo() {
         return hastaNoSayaci;
@@ -96,7 +96,7 @@ public class HastaneYoneticisi {
         return bulundu;
     }
 
-    // ---------------- Muayene işlemleri ----------------
+    // Muayene işlemleri
 
     public Hasta siradakiHastayiCagir() {
         ArrayList<Hasta> sira = siraliHastalar();
@@ -135,7 +135,7 @@ public class HastaneYoneticisi {
         return true;
     }
 
-    // ---------------- Saatlik vital ölçümü ----------------
+    // Saatlik vital ölçümü
 
     // Timer her çalıştığında 1 saat geçmiş sayılır, sıradaki hastaların değerleri biraz değişir
     public ArrayList<String> saatlikOlcumYap() {
@@ -191,7 +191,7 @@ public class HastaneYoneticisi {
         return bildirimler;
     }
 
-    // ---------------- Sorgular ----------------
+    // Sorgular
 
     public Hasta noIleBul(int hastaNo) {
         for (Hasta h : hastalar) {
@@ -275,7 +275,7 @@ public class HastaneYoneticisi {
         return false;
     }
 
-    // ---------------- İşlem geçmişi ----------------
+    // İşlem geçmişi
 
     public void islemKaydet(String islem) {
         String saat = new SimpleDateFormat("HH:mm:ss").format(new Date());
@@ -290,7 +290,7 @@ public class HastaneYoneticisi {
         return new ArrayList<>(islemGecmisi);
     }
 
-    // ---------------- Örnek veriler ----------------
+    // Örnek veriler
 
     private void ornekVerileriYukle() {
         // Poliklinikler

@@ -30,7 +30,7 @@ public class KullaniciKontrol {
         return null;
     }
 
-    // ---------------- Rol yetkileri ----------------
+    // Rol yetkileri
 
     // Hastayı çağırma, muayeneyi bitirme ve reçete yazma: yönetici ve doktor
     public static boolean muayeneYetkisiVarMi(String rol) {

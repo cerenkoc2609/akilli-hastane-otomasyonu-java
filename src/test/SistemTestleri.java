@@ -40,9 +40,7 @@ public class SistemTestleri {
     private static final String TC5 = "47028382206";
 
     public static void main(String[] args) {
-        System.out.println("=================================================================");
-        System.out.println("  AKILLI HASTANE - BİRİM TESTLERİ (kasıtlı hatalı veri girişi)");
-        System.out.println("=================================================================");
+        System.out.println("AKILLI HASTANE - BİRİM TESTLERİ (kasıtlı hatalı veri girişi)");
 
         try {
             veriDogrulamaTestleri();
@@ -91,13 +89,11 @@ public class SistemTestleri {
         }
 
         System.out.println();
-        System.out.println("=================================================================");
-        System.out.println("  SONUÇ: " + basarili + " başarılı, " + basarisiz + " başarısız"
+        System.out.println("SONUÇ: " + basarili + " başarılı, " + basarisiz + " başarısız"
                 + " (toplam " + (basarili + basarisiz) + " test)");
-        System.out.println("=================================================================");
     }
 
-    // ---------------- 1) Veri doğrulama ----------------
+    // 1) Veri doğrulama
 
     private static void veriDogrulamaTestleri() {
         baslik("1) Veri doğrulama ve kapsülleme");
@@ -199,7 +195,7 @@ public class SistemTestleri {
         sonuc(gecerli.getMaskeliTc().equals("155*****416"), "T.C. ekranda gizlenmeli", gecerli.getMaskeliTc());
     }
 
-    // ---------------- 1b) Hasta türleri ----------------
+    // 1b) Hasta türleri
 
     private static void hastaTuruTestleri() {
         baslik("1b) Hasta türleri: Çocuk / Yetişkin / Yaşlı (kalıtım ve çok biçimlilik)");
@@ -239,7 +235,7 @@ public class SistemTestleri {
                         + yasli.yasRiskPuani());
     }
 
-    // ---------------- 2) Akıllı triyaj ----------------
+    // 2) Akıllı triyaj
 
     private static void triyajTestleri() {
         baslik("2) Akıllı triyaj (Modül 3)");
@@ -280,7 +276,7 @@ public class SistemTestleri {
         sonuc(s.getPuan() == 2, "70 yaş + 2 kronik durum -> +2 puan", "puan " + s.getPuan());
     }
 
-    // ---------------- 3) Dinamik sıra ----------------
+    // 3) Dinamik sıra
 
     private static void siralamaTestleri() {
         baslik("3) Öncelik sıralaması (Comparator)");
@@ -307,7 +303,7 @@ public class SistemTestleri {
                 "Sarı (sırada) önce, Kırmızı (muayenede) sonra");
     }
 
-    // ---------------- 4) Reçete ve ilaç güvenliği ----------------
+    // 4) Reçete ve ilaç güvenliği
 
     private static void receteTestleri() {
         baslik("4) Reçete ve ilaç güvenliği (Modül 1)");
@@ -373,7 +369,7 @@ public class SistemTestleri {
                 hasta.getRecete().getEngellenenDenemeler().size() + " kayıt");
     }
 
-    // ---------------- 5) Kapasite ve yük dengeleme ----------------
+    // 5) Kapasite ve yük dengeleme
 
     private static void kapasiteTestleri() throws KapasiteAsimiException {
         baslik("5) Kapasite ve yük dengeleme (Modül 2)");
@@ -435,7 +431,7 @@ public class SistemTestleri {
         }
     }
 
-    // ---------------- 6) Hastane yöneticisi ----------------
+    // 6) Hastane yöneticisi
 
     private static void hastaneYoneticisiTestleri() throws Exception {
         baslik("6) Hastane yöneticisi (modüller birlikte)");
@@ -516,7 +512,7 @@ public class SistemTestleri {
                 cagrilanSayisi + " hasta çağrıldı, sırada kalan: " + yonetici.durumaGoreSay(HastaDurumu.SIRADA));
     }
 
-    // ---------------- 7) İstatistik hesapları ----------------
+    // 7) İstatistik hesapları
 
     private static void istatistikTestleri() {
         baslik("7) İstatistik hesapları (diziler, ortalama, medyan, en büyük / en küçük)");
@@ -568,7 +564,7 @@ public class SistemTestleri {
                 "3/12 -> %25.0,  1/3 -> %" + String.format("%.2f", yuzde) + ",  5/0 -> %0");
     }
 
-    // ---------------- 8) Giriş ve işlem geçmişi ----------------
+    // 8) Giriş ve işlem geçmişi
 
     private static void girisVeGecmisTestleri() throws Exception {
         baslik("8) Personel girişi, işlem geçmişi ve aşırı yüklenmiş metotlar");
@@ -642,7 +638,7 @@ public class SistemTestleri {
                 "150 -> " + fazla + ",  -10 -> " + eksi);
     }
 
-    // ---------------- Yardımcı metotlar ----------------
+    // Yardımcı metotlar
 
     private static VitalBulgular normalVital() {
         return new VitalBulgular(36.6, 78, 98, 1);
@@ -664,7 +660,7 @@ public class SistemTestleri {
 
     private static void baslik(String metin) {
         System.out.println();
-        System.out.println("--- " + metin + " ---");
+        System.out.println(metin);
     }
 
     private static void sonuc(boolean gecti, String testAdi, String aciklama) {

@@ -106,7 +106,7 @@ public class GirisPenceresi extends JFrame {
         arkaPlan.add(kartlar);
     }
 
-    // ---------------- Hesap bilgileri kartı ----------------
+    // Hesap bilgileri kartı
 
     private KartPanelTasarimi hesapKartiOlustur() {
         KartPanelTasarimi kart = new KartPanelTasarimi(20);

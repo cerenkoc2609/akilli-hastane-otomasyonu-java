@@ -17,7 +17,7 @@ import java.awt.Dimension;
 import java.util.ArrayList;
 
 // Tasarım
-// Zebra desenli tablo (hocamızın örneğinden uyarlandı)
+// Satırları sırayla beyaz ve açık renkli tablo
 public class TabloTasarimi extends JTable {
     private ArrayList<Integer> ortaliSutunlar = new ArrayList<>();
 
@@ -35,7 +35,7 @@ public class TabloTasarimi extends JTable {
         setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         setFillsViewportHeight(true);
 
-        // Üst başlık tasarımı
+        // Sütun başlıklarının görünümü
         JTableHeader baslik = getTableHeader();
         baslik.setReorderingAllowed(false);
         baslik.setPreferredSize(new Dimension(0, 38));
@@ -60,7 +60,7 @@ public class TabloTasarimi extends JTable {
             }
         });
 
-        // Hücre renklendirme motoru
+        // Hücrelerin zemin ve yazı renkleri
         setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             @Override
             public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
@@ -68,7 +68,7 @@ public class TabloTasarimi extends JTable {
                 Component c = super.getTableCellRendererComponent(table, value, isSelected, false, row, column);
                 setBorder(new EmptyBorder(0, 8, 0, 8));
 
-                // Zebra deseni
+                // Satırlar sırayla beyaz ve açık renk
                 if (!isSelected) {
                     if (row % 2 == 0) {
                         c.setBackground(Tema.KART);

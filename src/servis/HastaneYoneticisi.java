@@ -15,6 +15,7 @@ import model.TriyajSeviyesi;
 import model.VitalBulgular;
 import model.YasliHasta;
 import model.YetiskinHasta;
+import yardimci.Dogrulama;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -151,24 +152,16 @@ public class HastaneYoneticisi {
             int yeniNabiz = eski.getNabiz() + rastgele.nextInt(11) - 5;
             int yeniSpo2 = eski.getOksijenSaturasyonu() + rastgele.nextInt(3) - 1;
 
-            // Değerler gerçekçi sınırların dışına çıkmasın
-            if (yeniAtes < 34.5) {
-                yeniAtes = 34.5;
+            // Yeni değer gerçekçi aralığın dışına çıkıyorsa değer bu saat aynı kalır.
+            // Böylece kayıtta aralık dışında girilen bir değer de birden sınıra atlamaz.
+            if (!Dogrulama.araliktaMi(yeniAtes, VitalBulgular.IZLEME_ATES_MIN, VitalBulgular.IZLEME_ATES_MAX)) {
+                yeniAtes = eski.getAtes();
             }
-            if (yeniAtes > 41.5) {
-                yeniAtes = 41.5;
+            if (!Dogrulama.araliktaMi(yeniNabiz, VitalBulgular.IZLEME_NABIZ_MIN, VitalBulgular.IZLEME_NABIZ_MAX)) {
+                yeniNabiz = eski.getNabiz();
             }
-            if (yeniNabiz < 40) {
-                yeniNabiz = 40;
-            }
-            if (yeniNabiz > 170) {
-                yeniNabiz = 170;
-            }
-            if (yeniSpo2 < 82) {
-                yeniSpo2 = 82;
-            }
-            if (yeniSpo2 > 100) {
-                yeniSpo2 = 100;
+            if (!Dogrulama.araliktaMi(yeniSpo2, VitalBulgular.IZLEME_SPO2_MIN, VitalBulgular.IZLEME_SPO2_MAX)) {
+                yeniSpo2 = eski.getOksijenSaturasyonu();
             }
 
             h.setVitaller(new VitalBulgular(yeniAtes, yeniNabiz, yeniSpo2, eski.getAgriSiddeti()));

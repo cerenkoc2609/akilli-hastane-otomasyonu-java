@@ -11,7 +11,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 // Tasarım
-// Yuvarlak köşeli buton (hocamızın örneğinden uyarlandı)
+// Yuvarlak köşeli, renkli buton
 public class ButonTasarimi extends JButton {
     private Color normalRenk;
     private Color hoverRenk;
@@ -28,7 +28,7 @@ public class ButonTasarimi extends JButton {
         setFont(Tema.KALIN);
         setBorder(new EmptyBorder(8, 14, 8, 14));
 
-        // Standart Java buton görünümünü sıfırlama komutları
+        // Java'nın hazır buton görünümü kapatılır
         setFocusPainted(false);
         setBorderPainted(false);
         setContentAreaFilled(false);
@@ -36,7 +36,7 @@ public class ButonTasarimi extends JButton {
         // Fare üzerine gelince el işareti çıkar
         setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        // Fare hareketlerini dinleyerek renk değiştirme-Hover özelliği
+        // Fare butonun üzerine gelince renk koyulaşır
         addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent e) {
@@ -81,12 +81,12 @@ public class ButonTasarimi extends JButton {
         if (isEnabled()) {
             g2.setColor(aktifRenk);
         } else {
-            g2.setColor(Tema.PASIF);
+            g2.setColor(Tema.BUTON_PASIF);
         }
         g2.fillRoundRect(0, 0, getWidth(), getHeight(), koseYaricapi, koseYaricapi);
 
         g2.dispose();
-        // Buton üzerindeki yazının çizilmesi için super çağrılır
+        // Butonun yazısı zeminin üstüne çizilir
         super.paintComponent(g);
     }
 }

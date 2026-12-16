@@ -3,7 +3,7 @@ package istisna;
 import java.util.ArrayList;
 
 // Modül 1 - Reçete & İlaç Etkileşim
-// Riskli ilaç eklenmek istendiğinde fırlatılan hata
+// Hastaya uygun olmayan ilaç reçeteye eklenince verilen hata
 public class IlacEtkilesimException extends Exception {
     private String ilacAdi;
     private ArrayList<String> nedenler;

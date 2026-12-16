@@ -8,7 +8,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 
 // Tasarım
-// Doluluk çubuğu (JProgressBar'dan kalıtım)
+// Doktorun doluluğunu gösteren çubuk (JProgressBar'dan türetildi)
 public class DolulukCubugu extends JProgressBar {
     private Color dolguRengi = Tema.YESIL;
 

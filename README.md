@@ -10,19 +10,17 @@ Acil servise gelen hastaları vital bulgularına göre değerlendirip Kırmızı
 atayan bir Java Swing uygulaması. Hastalar risk puanına göre otomatik sıralanıyor, doktorlara
 dengeli dağıtılıyor ve reçete yazılırken ilaç güvenliği kontrol ediliyor.
 
+Proje raporu ve sunum PDF olarak ayrı klasörlerde bulunuyor (GitHub'da `Rapor` ve `Sunum` klasörleri).
+
 ## Ortak Kısım (Klasik Hastane Otomasyonu)
 
-Ortak kısmı üçümüz paylaştık.
-
-- Ceren Koç: `HastaneYoneticisi`, rol bazlı giriş (yönetici, doktor, hemşire), `Kisi` / `Personel` / `Hemsire` sınıfları, personel listesi ve işlem geçmişi ekranları
-- İdil Derin Yarçın: `Hasta` sınıfı, yeni hasta kayıt formu, klavye kuralları ve hatalı veri kontrolleri (`Dogrulama`)
-- Muhammed Furkan Gençkurt: ana pencere, istatistik ekranı ve hocamızın örnek projesindeki tasarım sınıflarının uyarlanması
-
-Birim testlerinde herkes kendi kısmının testlerini yazdı.
+Her birimiz bir modülden sorumlu. Ortak kısmı (`HastaneYoneticisi`, rol bazlı giriş, `Kisi` / `Hasta` / `Personel` sınıfları,
+hasta kayıt formu, ana pencere, personel, istatistik ve işlem geçmişi ekranları) üçümüz birlikte yazdık.
+Birim testlerini, raporu, sunumu, GitHub ve LinkedIn paylaşımını da birlikte hazırladık.
 
 ## Modül 1 - Reçete & İlaç Etkileşim / Alerji Güvenlik Kontrolü
 
-Sorumlu: İdil Derin Yarçın
+Sorumlu: Ceren Koç
 
 - Reçeteye ilaç eklerken hastanın alerjilerine ve kronik hastalıklarına bakıyoruz.
 - İlaç, reçetedeki başka bir ilaçla etkileşime giriyorsa eklenmiyor.
@@ -32,7 +30,7 @@ Dosyalar: `Ilac`, `Recete`, `RiskEtiketi`, `IlacEtkilesimException`, `ReceteKont
 
 ## Modül 2 - Poliklinik ve Doktor Yük Dengeleme / Kapasite Kuralı
 
-Sorumlu: Ceren Koç
+Sorumlu: İdil Derin Yarçın
 
 - Her doktorun bir kapasitesi var. Hasta sayısı private tutuluyor, sadece kontrollü metotlarla değişiyor.
 - Poliklinik listesinde her polikliniğin yanında örnek şikayetler yazıyor, seçerken yol gösteriyor.

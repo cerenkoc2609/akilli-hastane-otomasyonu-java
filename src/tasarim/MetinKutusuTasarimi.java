@@ -10,7 +10,7 @@ import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 
 // Tasarım
-// Metin kutusu, hatalı veride kırmızı kenarlık (hocamızın örneğinden uyarlandı)
+// Metin kutusu, hatalı veride kenarlığı kırmızı olur
 public class MetinKutusuTasarimi extends JTextField {
     private Color pasifKenarlik = Tema.KART_KENARLIK;
     private Color aktifKenarlik = Tema.TURKUAZ;
@@ -77,7 +77,7 @@ public class MetinKutusuTasarimi extends JTextField {
     }
 
     private void kenarlikAyarla(Color renk) {
-        // Dışta renkli ince çizgi + İçte metnin yapışmasını önleyen boşluk -padding özelliği
+        // Dışta ince renkli çizgi, içte yazı ile kenar arasında boşluk
         setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(renk, 1),
                 new EmptyBorder(7, 10, 7, 10)

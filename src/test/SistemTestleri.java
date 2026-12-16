@@ -78,6 +78,11 @@ public class SistemTestleri {
             beklenmeyenHata(e);
         }
         try {
+            saatlikOlcumTestleri();
+        } catch (Exception e) {
+            beklenmeyenHata(e);
+        }
+        try {
             istatistikTestleri();
         } catch (Exception e) {
             beklenmeyenHata(e);
@@ -154,6 +159,12 @@ public class SistemTestleri {
         } catch (IllegalArgumentException e) {
             sonuc(true, "Erkek hastaya hamilelik eklenememeli", e.getMessage());
         }
+
+        boolean sinirlarKabul = hamilelikEklenebilirMi(12) && hamilelikEklenebilirMi(55);
+        boolean disariRed = !hamilelikEklenebilirMi(11) && !hamilelikEklenebilirMi(56);
+        sonuc(sinirlarKabul && disariRed, "Hamilelik yaş sınırı: 12 ve 55 kabul, 11 ve 56 red",
+                "11: " + hamilelikEklenebilirMi(11) + ", 12: " + hamilelikEklenebilirMi(12)
+                        + ", 55: " + hamilelikEklenebilirMi(55) + ", 56: " + hamilelikEklenebilirMi(56));
 
         try {
             new VitalBulgular(50.0, 80, 98, 0);
@@ -520,6 +531,49 @@ public class SistemTestleri {
                 cagrilanSayisi + " hasta çağrıldı, sırada kalan: " + yonetici.durumaGoreSay(HastaDurumu.SIRADA));
     }
 
+    // 6b) Saatlik ölçüm
+
+    private static void saatlikOlcumTestleri() throws Exception {
+        baslik("6b) Saatlik ölçüm (Canlı İzleme)");
+        HastaneYoneticisi yonetici = new HastaneYoneticisi();
+
+        // 500 saatlik ölçümden sonra bütün değerler gerçekçi aralıkta olmalı
+        for (int i = 0; i < 500; i++) {
+            yonetici.saatlikOlcumYap();
+        }
+        boolean aralikta = true;
+        for (Hasta h : yonetici.siraliHastalar()) {
+            VitalBulgular v = h.getVitaller();
+            if (!Dogrulama.araliktaMi(v.getAtes(), VitalBulgular.IZLEME_ATES_MIN, VitalBulgular.IZLEME_ATES_MAX)) {
+                aralikta = false;
+            }
+            if (!Dogrulama.araliktaMi(v.getNabiz(), VitalBulgular.IZLEME_NABIZ_MIN, VitalBulgular.IZLEME_NABIZ_MAX)) {
+                aralikta = false;
+            }
+            if (!Dogrulama.araliktaMi(v.getOksijenSaturasyonu(), VitalBulgular.IZLEME_SPO2_MIN,
+                    VitalBulgular.IZLEME_SPO2_MAX)) {
+                aralikta = false;
+            }
+        }
+        sonuc(aralikta, "500 saatlik ölçümde değerler gerçekçi aralıkta kalmalı",
+                "ateş 34.5 - 41.5 °C, nabız 40 - 170, SpO2 %82 - 100");
+
+        // Kayıtta aralık dışında girilen değerler ölçümde birden sınıra atlamamalı
+        Poliklinik acilDahiliye = yonetici.getPoliklinikler().get(0);
+        Hasta kritik = yonetici.hastaOlustur("Kritik", "Hasta", TC1, 40, Cinsiyet.ERKEK, "Bayılma",
+                new VitalBulgular(32.0, 30, 65, 0));
+        yonetici.hastaKaydet(kritik, acilDahiliye);
+        for (int i = 0; i < 50; i++) {
+            yonetici.saatlikOlcumYap();
+        }
+        VitalBulgular v = kritik.getVitaller();
+        boolean ayniKaldi = v.getAtes() == 32.0 && v.getNabiz() == 30 && v.getOksijenSaturasyonu() == 65;
+        sonuc(ayniKaldi && kritik.getTriyajSeviyesi().equals(TriyajSeviyesi.KIRMIZI),
+                "Kritik değerli hasta ölçümle sınıra atlamamalı, Kırmızı Alanda kalmalı",
+                "ateş " + v.getAtes() + " °C, nabız " + v.getNabiz() + ", SpO2 %" + v.getOksijenSaturasyonu()
+                        + " -> " + kritik.getTriyajSeviyesi());
+    }
+
     // 7) İstatistik hesapları
 
     private static void istatistikTestleri() {
@@ -659,6 +713,22 @@ public class SistemTestleri {
             return new YasliHasta(no, "Test", "Hasta", tc, yas, Cinsiyet.ERKEK, "Test şikayeti", vitaller);
         }
         return new YetiskinHasta(no, "Test", "Hasta", tc, yas, Cinsiyet.ERKEK, "Test şikayeti", vitaller);
+    }
+
+    // Verilen yaştaki kadın hastaya hamilelik eklenebiliyorsa true döner
+    private static boolean hamilelikEklenebilirMi(int yas) {
+        Hasta hasta;
+        if (yas < 18) {
+            hasta = new CocukHasta(1, "Ayşe", "Test", TC1, yas, Cinsiyet.KADIN, "Test şikayeti", normalVital());
+        } else {
+            hasta = new YetiskinHasta(1, "Ayşe", "Test", TC1, yas, Cinsiyet.KADIN, "Test şikayeti", normalVital());
+        }
+        try {
+            hasta.kronikDurumEkle(RiskEtiketi.HAMILELIK);
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
     private static void beklenmeyenHata(Exception e) {

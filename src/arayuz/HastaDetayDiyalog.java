@@ -15,6 +15,7 @@ import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
@@ -133,7 +134,10 @@ public class HastaDetayDiyalog extends JDialog {
     }
 
     private void satirEkle(String metin, Font yaziTipi, Color renk) {
-        rapor.add(ArayuzYardimcisi.etiketOlustur(metin, yaziTipi, renk));
+        JLabel satir = ArayuzYardimcisi.etiketOlustur(metin, yaziTipi, renk);
+        // Satır pencere genişliğince uzar, böylece Windows'ta son harf kesilmez
+        satir.setMaximumSize(new Dimension(Integer.MAX_VALUE, satir.getPreferredSize().height));
+        rapor.add(satir);
     }
 
     private void bolumBasligi(String baslik) {

@@ -37,6 +37,9 @@ public class DoktorDolulukPaneli extends KartPanelTasarimi {
                 Tema.KUCUK, Tema.METIN_PASIF);
         lblBaslik.setAlignmentX(Component.LEFT_ALIGNMENT);
         lblAciklama.setAlignmentX(Component.LEFT_ALIGNMENT);
+        // Yazılar panel genişliğince uzar, böylece Windows'ta son harf kesilmez
+        lblBaslik.setMaximumSize(new Dimension(Integer.MAX_VALUE, lblBaslik.getPreferredSize().height));
+        lblAciklama.setMaximumSize(new Dimension(Integer.MAX_VALUE, lblAciklama.getPreferredSize().height));
         add(lblBaslik);
         add(Box.createVerticalStrut(2));
         add(lblAciklama);
@@ -56,13 +59,13 @@ public class DoktorDolulukPaneli extends KartPanelTasarimi {
         JLabel lblAd = ArayuzYardimcisi.etiketOlustur(doktor.getKisaAd(), Tema.KALIN, Tema.METIN_ANA);
         lblAd.setToolTipText(doktor.getUnvanliAd());
         JLabel lblSayi = ArayuzYardimcisi.etiketOlustur("", Tema.KALIN, Tema.METIN_ANA);
-        ustSatir.add(lblAd, BorderLayout.WEST);
+        ustSatir.add(lblAd, BorderLayout.CENTER);
         ustSatir.add(lblSayi, BorderLayout.EAST);
 
         JPanel ortaSatir = new JPanel(new BorderLayout());
         ortaSatir.setOpaque(false);
         JLabel lblDurum = ArayuzYardimcisi.etiketOlustur("", Tema.KUCUK_KALIN, Tema.YESIL);
-        ortaSatir.add(ArayuzYardimcisi.etiketOlustur(doktor.getBirim(), Tema.KUCUK, Tema.METIN_IKINCIL), BorderLayout.WEST);
+        ortaSatir.add(ArayuzYardimcisi.etiketOlustur(doktor.getBirim(), Tema.KUCUK, Tema.METIN_IKINCIL), BorderLayout.CENTER);
         ortaSatir.add(lblDurum, BorderLayout.EAST);
 
         DolulukCubugu cubuk = new DolulukCubugu();

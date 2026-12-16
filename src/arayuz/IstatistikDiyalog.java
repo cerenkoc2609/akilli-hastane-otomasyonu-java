@@ -166,6 +166,8 @@ public class IstatistikDiyalog extends JDialog {
 
         JLabel lblBaslik = ArayuzYardimcisi.etiketOlustur(baslik, Tema.KUCUK_KALIN, Tema.METIN_IKINCIL);
         lblBaslik.setAlignmentX(Component.LEFT_ALIGNMENT);
+        // Başlık kart genişliğince uzar, böylece Windows'ta son harf kesilmez
+        lblBaslik.setMaximumSize(new Dimension(Integer.MAX_VALUE, lblBaslik.getPreferredSize().height));
         kart.add(lblBaslik);
         kart.add(Box.createVerticalStrut(10));
 
@@ -174,7 +176,7 @@ public class IstatistikDiyalog extends JDialog {
 
             JPanel ustSatir = new JPanel(new BorderLayout());
             ustSatir.setOpaque(false);
-            ustSatir.add(ArayuzYardimcisi.etiketOlustur(adlar[i], Tema.KALIN, renkler[i]), BorderLayout.WEST);
+            ustSatir.add(ArayuzYardimcisi.etiketOlustur(adlar[i], Tema.KALIN, renkler[i]), BorderLayout.CENTER);
             ustSatir.add(ArayuzYardimcisi.etiketOlustur(
                     sayilar[i] + " hasta  |  %" + String.format("%.1f", yuzde), Tema.NORMAL, Tema.METIN_ANA),
                     BorderLayout.EAST);

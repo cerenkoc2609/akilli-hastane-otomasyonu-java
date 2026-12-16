@@ -9,13 +9,14 @@ public class Tema {
     // Zemin renkleri
     public static final Color ARKA_PLAN = new Color(228, 244, 240);
     public static final Color ARKA_PLAN_ALT = new Color(221, 236, 246);
-    public static final Color SOL_MENU = new Color(255, 255, 255);
+    public static final Color MENU_ARKA_PLAN = new Color(255, 255, 255);
     public static final Color KART = new Color(255, 255, 255);
     public static final Color KART_KENARLIK = new Color(206, 226, 223);
     public static final Color TABLO_BASLIK = new Color(222, 242, 237);
     public static final Color TABLO_ZEBRA = new Color(243, 250, 248);
     public static final Color SECIM = new Color(196, 234, 226);
     public static final Color PASIF = new Color(226, 232, 235);
+    public static final Color BUTON_PASIF = new Color(238, 242, 243);
 
     // Ana renk: turkuaz
     public static final Color TURKUAZ = new Color(20, 160, 145);
@@ -28,11 +29,12 @@ public class Tema {
     public static final Color YESIL = new Color(46, 160, 90);
     public static final Color YESIL_HOVER = new Color(36, 135, 75);
     public static final Color MAVI = new Color(70, 130, 230);
-    public static final Color MAVI_HOVER = new Color(50, 110, 210);
     public static final Color SARI = new Color(212, 150, 0);
     public static final Color TURUNCU = new Color(238, 122, 40);
     public static final Color KIRMIZI = new Color(225, 70, 75);
     public static final Color KIRMIZI_HOVER = new Color(200, 50, 55);
+    public static final Color KIRMIZI_ACIK = new Color(253, 232, 232);
+    public static final Color KIRMIZI_ACIK_HOVER = new Color(249, 214, 214);
 
     // Yazı renkleri
     public static final Color METIN_ANA = new Color(40, 52, 58);

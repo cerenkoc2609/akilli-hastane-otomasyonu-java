@@ -7,6 +7,14 @@ import java.util.ArrayList;
 // Ortak Kısım
 // Çocuk, yetişkin ve yaşlı hastaların ortak üst sınıfı
 public abstract class Hasta extends Kisi {
+    // Kabul edilen yaş aralığı
+    public static final int YAS_MIN = 0;
+    public static final int YAS_MAX = 120;
+
+    // Hamileliğin eklenebileceği yaş aralığı
+    public static final int HAMILELIK_YAS_MIN = 12;
+    public static final int HAMILELIK_YAS_MAX = 55;
+
     private int yas;
     private String cinsiyet;
     private String sikayet;
@@ -66,8 +74,15 @@ public abstract class Hasta extends Kisi {
     }
 
     public void kronikDurumEkle(String kronikDurum) {
-        if (kronikDurum.equals(RiskEtiketi.HAMILELIK) && cinsiyet.equals(Cinsiyet.ERKEK)) {
-            throw new IllegalArgumentException("Erkek hastaya hamilelik eklenemez!");
+        // Hamilelik sadece 12 ile 55 yaş arasındaki kadın hastalara eklenebilir
+        if (kronikDurum.equals(RiskEtiketi.HAMILELIK)) {
+            if (cinsiyet.equals(Cinsiyet.ERKEK)) {
+                throw new IllegalArgumentException("Erkek hastaya hamilelik eklenemez!");
+            }
+            if (!Dogrulama.araliktaMi(yas, HAMILELIK_YAS_MIN, HAMILELIK_YAS_MAX)) {
+                throw new IllegalArgumentException("Hamilelik sadece " + HAMILELIK_YAS_MIN + " ile " + HAMILELIK_YAS_MAX
+                        + " yaş arasındaki hastalara eklenebilir!");
+            }
         }
         if (!kronikDurumlar.contains(kronikDurum)) {
             kronikDurumlar.add(kronikDurum);
@@ -115,8 +130,8 @@ public abstract class Hasta extends Kisi {
     }
 
     public void setYas(int yas) {
-        if (yas < 0 || yas > 120) {
-            throw new IllegalArgumentException("Yaş 0 ile 120 arasında olmalıdır!");
+        if (!Dogrulama.araliktaMi(yas, YAS_MIN, YAS_MAX)) {
+            throw new IllegalArgumentException("Yaş " + YAS_MIN + " ile " + YAS_MAX + " arasında olmalıdır!");
         }
         this.yas = yas;
     }

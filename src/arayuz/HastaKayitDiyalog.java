@@ -318,7 +318,7 @@ public class HastaKayitDiyalog extends JDialog {
             @Override
             public void keyTyped(KeyEvent e) {
                 char karakter = e.getKeyChar();
-                // Silme, Enter ve Ctrl kısayollarına karışılmaz
+                // Silme, Enter ve Ctrl tuşları her zaman çalışır
                 if (karakter == KeyEvent.VK_BACK_SPACE || karakter == KeyEvent.VK_DELETE
                         || karakter == KeyEvent.VK_ENTER || e.isControlDown()) {
                     return;
@@ -398,10 +398,16 @@ public class HastaKayitDiyalog extends JDialog {
 
         int yas, nabiz, spo2;
         double ates;
+        // Her değer önce sayıya çevrilir, sonra aralığı kontrol edilir.
+        // Hatalı değerin kutusu kırmızı işaretlenir.
         try {
             yas = Integer.parseInt(txtYas.getText().trim());
         } catch (NumberFormatException ex) {
             hataGoster(txtYas, "Yaş alanına geçerli bir tam sayı giriniz!");
+            return;
+        }
+        if (!Dogrulama.araliktaMi(yas, Hasta.YAS_MIN, Hasta.YAS_MAX)) {
+            hataGoster(txtYas, "Yaş " + Hasta.YAS_MIN + " ile " + Hasta.YAS_MAX + " arasında olmalıdır!");
             return;
         }
         try {
@@ -410,16 +416,31 @@ public class HastaKayitDiyalog extends JDialog {
             hataGoster(txtAtes, "Ateş alanına geçerli bir sayı giriniz! (Örn: 38.5)");
             return;
         }
+        if (!Dogrulama.araliktaMi(ates, VitalBulgular.ATES_MIN, VitalBulgular.ATES_MAX)) {
+            hataGoster(txtAtes, "Ateş " + VitalBulgular.ATES_MIN + " ile " + VitalBulgular.ATES_MAX
+                    + " °C arasında olmalıdır!");
+            return;
+        }
         try {
             nabiz = Integer.parseInt(txtNabiz.getText().trim());
         } catch (NumberFormatException ex) {
             hataGoster(txtNabiz, "Nabız alanına geçerli bir tam sayı giriniz!");
             return;
         }
+        if (!Dogrulama.araliktaMi(nabiz, VitalBulgular.NABIZ_MIN, VitalBulgular.NABIZ_MAX)) {
+            hataGoster(txtNabiz, "Nabız " + VitalBulgular.NABIZ_MIN + " ile " + VitalBulgular.NABIZ_MAX
+                    + " arasında olmalıdır!");
+            return;
+        }
         try {
             spo2 = Integer.parseInt(txtSpo2.getText().trim());
         } catch (NumberFormatException ex) {
             hataGoster(txtSpo2, "SpO2 alanına geçerli bir tam sayı giriniz!");
+            return;
+        }
+        if (!Dogrulama.araliktaMi(spo2, VitalBulgular.SPO2_MIN, VitalBulgular.SPO2_MAX)) {
+            hataGoster(txtSpo2, "SpO2 %" + VitalBulgular.SPO2_MIN + " ile %" + VitalBulgular.SPO2_MAX
+                    + " arasında olmalıdır!");
             return;
         }
         int agri = sldAgri.getValue();

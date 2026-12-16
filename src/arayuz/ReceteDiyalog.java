@@ -76,7 +76,7 @@ public class ReceteDiyalog extends JDialog {
 
         JPanel ustSatir = new JPanel(new BorderLayout());
         ustSatir.setOpaque(false);
-        ustSatir.add(ArayuzYardimcisi.etiketOlustur(hasta.getAdSoyad(), Tema.BASLIK_ORTA, Tema.METIN_ANA), BorderLayout.WEST);
+        ustSatir.add(ArayuzYardimcisi.etiketOlustur(hasta.getAdSoyad(), Tema.BASLIK_ORTA, Tema.METIN_ANA), BorderLayout.CENTER);
         ustSatir.add(ArayuzYardimcisi.etiketOlustur(hasta.getTriyajSeviyesi() + "  |  Puan " + hasta.getTriyajPuani(),
                 Tema.KALIN, ArayuzYardimcisi.triyajRengi(hasta.getTriyajSeviyesi())), BorderLayout.EAST);
         kart.add(ustSatir);

@@ -15,16 +15,12 @@ import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 import javax.swing.JPasswordField;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
-import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.GridLayout;
 import java.awt.Insets;
 
 // Ortak Kısım
@@ -43,7 +39,7 @@ public class GirisPenceresi extends JFrame {
         this.yonetici = yonetici;
 
         setTitle("Akıllı Hastane - Giriş");
-        setSize(860, 500);
+        setSize(460, 520);
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -54,8 +50,8 @@ public class GirisPenceresi extends JFrame {
 
         KartPanelTasarimi kart = new KartPanelTasarimi(20);
         kart.setLayout(new GridBagLayout());
-        kart.setBorder(new EmptyBorder(26, 30, 22, 30));
-        kart.setPreferredSize(new Dimension(360, 410));
+        kart.setBorder(new EmptyBorder(26, 30, 18, 30));
+        kart.setPreferredSize(new Dimension(360, 420));
 
         txtKullaniciAdi = new MetinKutusuTasarimi(16);
 
@@ -96,71 +92,19 @@ public class GirisPenceresi extends JFrame {
         ekle(kart, chkSifreyiGoster, satir++, 14);
         ekle(kart, btnGiris, satir++, 8);
         ekle(kart, lblHataliGiris, satir++, 0);
-        bosSatirEkle(kart, satir);
 
-        // Solda giriş kartı, sağda hesap bilgileri
-        JPanel kartlar = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
-        kartlar.setOpaque(false);
-        kartlar.add(kart);
-        kartlar.add(hesapKartiOlustur());
-        arkaPlan.add(kartlar);
-    }
+        // Araya boşluk koyulur, deneme hesabı kartın en altında durur
+        GridBagConstraints bosluk = new GridBagConstraints();
+        bosluk.gridy = satir++;
+        bosluk.weighty = 1;
+        kart.add(new JLabel(" "), bosluk);
 
-    // Hesap bilgileri kartı
+        JLabel lblDenemeHesabi = ArayuzYardimcisi.etiketOlustur("admin - admin123", Tema.KUCUK, Tema.METIN_PASIF);
+        lblDenemeHesabi.setHorizontalAlignment(SwingConstants.CENTER);
+        ekle(kart, lblDenemeHesabi, satir, 0);
 
-    private KartPanelTasarimi hesapKartiOlustur() {
-        KartPanelTasarimi kart = new KartPanelTasarimi(20);
-        kart.setLayout(new GridBagLayout());
-        kart.setBorder(new EmptyBorder(26, 26, 22, 26));
-        kart.setPreferredSize(new Dimension(400, 410));
-
-        // Sütun başlıkları
-        JPanel basliklar = new JPanel(new GridLayout(1, 3));
-        basliklar.setOpaque(false);
-        basliklar.add(ArayuzYardimcisi.etiketOlustur("ROL", Tema.KUCUK_KALIN, Tema.METIN_PASIF));
-        basliklar.add(ArayuzYardimcisi.etiketOlustur("KULLANICI ADI", Tema.KUCUK_KALIN, Tema.METIN_PASIF));
-        basliklar.add(ArayuzYardimcisi.etiketOlustur("ŞİFRE", Tema.KUCUK_KALIN, Tema.METIN_PASIF));
-
-        int satir = 0;
-        ekle(kart, ArayuzYardimcisi.etiketOlustur("Kullanıcı Hesapları", Tema.BASLIK_ORTA, Tema.METIN_ANA), satir++, 4);
-        ekle(kart, ArayuzYardimcisi.etiketOlustur("Her rol sadece kendi işlemlerini görür.", Tema.NORMAL,
-                Tema.METIN_IKINCIL), satir++, 20);
-        ekle(kart, basliklar, satir++, 8);
-        ekle(kart, hesapSatiri("Yönetici", "admin", "admin123",
-                "Tüm işlemler, hasta silme, personel ve raporlar", Tema.TURKUAZ), satir++, 12);
-        ekle(kart, hesapSatiri("Doktor", "doktor", "doktor123",
-                "Hasta ekler, muayene eder, reçete yazar", Tema.MAVI), satir++, 12);
-        ekle(kart, hesapSatiri("Hemşire", "hemsire", "hemsire123",
-                "Hasta ekler, vitalleri izler, detay görür", Tema.YESIL), satir++, 0);
-
-        bosSatirEkle(kart, satir);
-        return kart;
-    }
-
-    // Boşluk en altta kalsın
-    private void bosSatirEkle(JComponent kart, int satir) {
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridy = satir;
-        gbc.weighty = 1;
-        kart.add(new JLabel(" "), gbc);
-    }
-
-    // Hesap satırı: rol, kullanıcı adı, şifre ve yapabildikleri
-    private JPanel hesapSatiri(String rol, String kullaniciAdi, String sifre, String not, Color renk) {
-        JPanel bilgiler = new JPanel(new GridLayout(1, 3));
-        bilgiler.setOpaque(false);
-        bilgiler.add(ArayuzYardimcisi.etiketOlustur(rol, Tema.KALIN, renk));
-        bilgiler.add(ArayuzYardimcisi.etiketOlustur(kullaniciAdi, Tema.NORMAL, Tema.METIN_ANA));
-        bilgiler.add(ArayuzYardimcisi.etiketOlustur(sifre, Tema.NORMAL, Tema.METIN_ANA));
-
-        JPanel satir = new JPanel(new BorderLayout(0, 4));
-        satir.setOpaque(false);
-        satir.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(1, 0, 0, 0, Tema.KART_KENARLIK),
-                new EmptyBorder(10, 0, 0, 0)));
-        satir.add(bilgiler, BorderLayout.NORTH);
-        satir.add(ArayuzYardimcisi.etiketOlustur(not, Tema.KUCUK, Tema.METIN_IKINCIL), BorderLayout.CENTER);
-        return satir;
+        // Giriş kartı pencerenin ortasında durur
+        arkaPlan.add(kart);
     }
 
     private void ekle(JComponent kart, JComponent bilesen, int satir, int altBosluk) {

@@ -16,15 +16,11 @@ import tasarim.TabloTasarimi;
 import tasarim.Tema;
 
 import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
 import javax.swing.JComboBox;
-import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 import javax.swing.Timer;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;
@@ -32,7 +28,6 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
@@ -41,7 +36,7 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
 // Ortak Kısım
-// Ana pencere: menü, özet kartları, hasta tablosu ve doktor doluluk paneli
+// Ana pencere: üst menü, hasta tablosu, doktor doluluk paneli ve istatistik kartları
 public class AnaPencere extends JFrame {
     private static final int SUTUN_SIRA = 0;
     private static final int SUTUN_NO = 1;
@@ -85,10 +80,10 @@ public class AnaPencere extends JFrame {
         ArkaPlanTasarimi arkaPlan = new ArkaPlanTasarimi(Tema.ARKA_PLAN, Tema.ARKA_PLAN_ALT);
         arkaPlan.setLayout(new BorderLayout());
         setContentPane(arkaPlan);
-        add(solMenuOlustur(), BorderLayout.WEST);
+        add(ustMenuOlustur(), BorderLayout.NORTH);
         add(anaIcerikOlustur(), BorderLayout.CENTER);
 
-        // Canlı izleme: her 3 saniyede bir saatlik ölçüm yapılır (otomatik tetikleme)
+        // Canlı izleme açıkken her 3 saniye bir saat sayılır ve ölçümler yenilenir
         vitalZamanlayici = new Timer(3000, e -> vitalIzlemeAdimi());
 
         yonetici.islemKaydet("Oturum açıldı: " + kullaniciAdi + " (" + rol + ")");
@@ -96,113 +91,200 @@ public class AnaPencere extends JFrame {
         durumGuncelle("Hoş geldiniz, " + kullaniciAdi + " (" + rol + ").", Tema.METIN_IKINCIL);
     }
 
-    // Sol menü
+    // Üst menü: logo, diğer ekranlar, kullanıcı bilgisi ve hasta işlemleri
 
-    private JPanel solMenuOlustur() {
-        JPanel menu = new JPanel();
-        menu.setPreferredSize(new Dimension(240, 0));
-        menu.setBackground(Tema.SOL_MENU);
-        menu.setLayout(new BoxLayout(menu, BoxLayout.Y_AXIS));
-        menu.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 0, 1, Tema.KART_KENARLIK),
-                new EmptyBorder(18, 18, 14, 18)));
-
-        menuyeEkle(menu, ArayuzYardimcisi.etiketOlustur("AKILLI HASTANE", Tema.BASLIK_BUYUK, Tema.TURKUAZ), 22);
-
-        // Role göre yetkiler: yetkisi olmayan butonlar menüye hiç eklenmez
+    private JPanel ustMenuOlustur() {
+        // Yetkisi olmayan butonlar menüye eklenmez
         boolean muayeneYetkisi = KullaniciKontrol.muayeneYetkisiVarMi(rol);
         boolean yoneticiYetkisi = KullaniciKontrol.yoneticiMi(rol);
 
-        // Hasta işlemleri
-        menuyeEkle(menu, bolumEtiketi("HASTA İŞLEMLERİ"), 6);
+        // Üst satırın solu: program adı
+        JPanel logo = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        logo.setOpaque(false);
+        logo.setBorder(new EmptyBorder(4, 0, 0, 0));
+        logo.add(ArayuzYardimcisi.etiketOlustur("AKILLI HASTANE", Tema.BASLIK_BUYUK, Tema.TURKUAZ));
+        logo.add(ArayuzYardimcisi.etiketOlustur("Triyaj ve Hasta Güvenliği Sistemi", Tema.NORMAL,
+                Tema.METIN_IKINCIL));
+
+        // Üst satırın sağı: diğer ekranlar, kullanıcı ve çıkış
+        JPanel sagTaraf = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+        sagTaraf.setOpaque(false);
+        ButonTasarimi btnIstatistik = yaziMenuButonu("İstatistikler");
+        btnIstatistik.addActionListener(e -> new IstatistikDiyalog(this, yonetici).setVisible(true));
+        sagTaraf.add(btnIstatistik);
+        if (yoneticiYetkisi) {
+            ButonTasarimi btnGecmis = yaziMenuButonu("İşlem Geçmişi");
+            btnGecmis.addActionListener(e -> new IslemGecmisiDiyalog(this, yonetici).setVisible(true));
+            sagTaraf.add(btnGecmis);
+            ButonTasarimi btnPersonel = yaziMenuButonu("Personel Listesi");
+            btnPersonel.addActionListener(e -> new PersonelDiyalog(this, yonetici).setVisible(true));
+            sagTaraf.add(btnPersonel);
+        }
+        sagTaraf.add(ayiriciCizgi());
+
+        // Giriş yapan kullanıcının adı ve rolü alt alta yazılır
+        JPanel kullanici = new JPanel(new GridLayout(2, 1));
+        kullanici.setOpaque(false);
+        kullanici.setBorder(new EmptyBorder(0, 6, 0, 6));
+        kullanici.add(ArayuzYardimcisi.etiketOlustur(kullaniciAdi, Tema.KALIN, Tema.METIN_ANA));
+        kullanici.add(ArayuzYardimcisi.etiketOlustur(rol, Tema.KUCUK, Tema.METIN_IKINCIL));
+        sagTaraf.add(kullanici);
+        ButonTasarimi btnCikis = ikincilMenuButonu("Çıkış Yap");
+        btnCikis.addActionListener(e -> oturumuKapat());
+        sagTaraf.add(btnCikis);
+
+        JPanel ustSatir = new JPanel(new BorderLayout());
+        ustSatir.setOpaque(false);
+        ustSatir.setBorder(new EmptyBorder(10, 12, 10, 14));
+        ustSatir.add(logo, BorderLayout.WEST);
+        ustSatir.add(sagTaraf, BorderLayout.EAST);
+
+        // Alt satır: hasta işlemleri solda, canlı izleme sağda
         btnYeniHasta = menuButonu("+  Yeni Hasta Kaydı", Tema.TURKUAZ, Tema.TURKUAZ_HOVER);
         btnYeniHasta.addActionListener(e -> yeniHastaKaydi());
-        menuyeEkle(menu, btnYeniHasta, 6);
-        btnCagir = menuButonu("Sıradaki Hastayı Çağır", Tema.MAVI, Tema.MAVI_HOVER);
+        btnCagir = menuButonu("Sıradaki Hastayı Çağır", Tema.TURKUAZ, Tema.TURKUAZ_HOVER);
         btnCagir.addActionListener(e -> siradakiHastayiCagir());
-        btnTamamla = menuButonu("Muayeneyi Bitir", Tema.YESIL, Tema.YESIL_HOVER);
+        btnTamamla = ikincilMenuButonu("Muayeneyi Bitir");
         btnTamamla.addActionListener(e -> muayeneyiTamamla());
         btnRecete = ikincilMenuButonu("Reçete Yaz");
         btnRecete.addActionListener(e -> receteYaz());
-        if (muayeneYetkisi) {
-            menuyeEkle(menu, btnCagir, 6);
-            menuyeEkle(menu, btnTamamla, 6);
-            menuyeEkle(menu, btnRecete, 6);
-        }
         btnDetay = ikincilMenuButonu("Hasta Detayı");
         btnDetay.addActionListener(e -> detayGoster());
-        menuyeEkle(menu, btnDetay, 6);
-        btnVitalIzleme = menuButonu("Canlı İzleme: Kapalı", Tema.MAVI, Tema.MAVI_HOVER);
-        btnVitalIzleme.addActionListener(e -> vitalIzlemeAcKapat());
-        menuyeEkle(menu, btnVitalIzleme, 6);
-        btnSil = menuButonu("Hastayı Sil", Tema.KIRMIZI, Tema.KIRMIZI_HOVER);
+        btnSil = menuButonu("Hastayı Sil", Tema.KIRMIZI_ACIK, Tema.KIRMIZI_ACIK_HOVER);
+        btnSil.setForeground(Tema.KIRMIZI);
         btnSil.addActionListener(e -> seciliHastayiSil());
-        if (yoneticiYetkisi) {
-            menuyeEkle(menu, btnSil, 6);
-        }
-        menu.add(Box.createVerticalStrut(14));
+        btnVitalIzleme = ikincilMenuButonu("Canlı İzleme: Kapalı");
+        btnVitalIzleme.addActionListener(e -> vitalIzlemeAcKapat());
 
-        // Raporlar
-        menuyeEkle(menu, bolumEtiketi("RAPORLAR"), 6);
-        ButonTasarimi btnIstatistik = ikincilMenuButonu("İstatistikler");
-        btnIstatistik.addActionListener(e -> new IstatistikDiyalog(this, yonetici).setVisible(true));
-        menuyeEkle(menu, btnIstatistik, 6);
+        JPanel islemler = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        islemler.setOpaque(false);
+        islemler.add(btnYeniHasta);
+        if (muayeneYetkisi) {
+            islemler.add(btnCagir);
+        }
+        islemler.add(ayiriciCizgi());
+        if (muayeneYetkisi) {
+            islemler.add(btnTamamla);
+            islemler.add(btnRecete);
+        }
+        islemler.add(btnDetay);
         if (yoneticiYetkisi) {
-            ButonTasarimi btnGecmis = ikincilMenuButonu("İşlem Geçmişi");
-            btnGecmis.addActionListener(e -> new IslemGecmisiDiyalog(this, yonetici).setVisible(true));
-            menuyeEkle(menu, btnGecmis, 6);
-            ButonTasarimi btnPersonel = ikincilMenuButonu("Personel Listesi");
-            btnPersonel.addActionListener(e -> new PersonelDiyalog(this, yonetici).setVisible(true));
-            menuyeEkle(menu, btnPersonel, 6);
+            islemler.add(ayiriciCizgi());
+            islemler.add(btnSil);
         }
 
-        // En altta kullanıcı bilgisi ve çıkış
-        menu.add(Box.createVerticalGlue());
-        menuyeEkle(menu, ArayuzYardimcisi.etiketOlustur("Kullanıcı: " + kullaniciAdi,
-                Tema.KUCUK_KALIN, Tema.METIN_IKINCIL), 2);
-        menuyeEkle(menu, ArayuzYardimcisi.etiketOlustur("Rol: " + rol, Tema.KUCUK, Tema.METIN_IKINCIL), 6);
-        ButonTasarimi btnCikis = ikincilMenuButonu("Çıkış Yap");
-        btnCikis.addActionListener(e -> oturumuKapat());
-        menuyeEkle(menu, btnCikis, 0);
+        JPanel izleme = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        izleme.setOpaque(false);
+        izleme.add(btnVitalIzleme);
+
+        JPanel altSatir = new JPanel(new BorderLayout());
+        altSatir.setOpaque(false);
+        altSatir.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 0, 0, Tema.KART_KENARLIK),
+                new EmptyBorder(10, 12, 10, 12)));
+        altSatir.add(islemler, BorderLayout.WEST);
+        altSatir.add(izleme, BorderLayout.EAST);
+
+        JPanel menu = new JPanel(new BorderLayout());
+        menu.setBackground(Tema.MENU_ARKA_PLAN);
+        menu.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Tema.KART_KENARLIK));
+        menu.add(ustSatir, BorderLayout.NORTH);
+        menu.add(altSatir, BorderLayout.SOUTH);
         return menu;
     }
 
-    private void menuyeEkle(JPanel menu, JComponent bilesen, int altBosluk) {
-        bilesen.setAlignmentX(Component.LEFT_ALIGNMENT);
-        menu.add(bilesen);
-        if (altBosluk > 0) {
-            menu.add(Box.createVerticalStrut(altBosluk));
-        }
-    }
-
-    private JLabel bolumEtiketi(String metin) {
-        return ArayuzYardimcisi.etiketOlustur(metin, Tema.KUCUK_KALIN, Tema.METIN_PASIF);
-    }
-
+    // Butonun genişliği yazısına göre, yüksekliği hepsinde aynı
     private ButonTasarimi menuButonu(String metin, Color normal, Color hover) {
         ButonTasarimi buton = new ButonTasarimi(metin, normal, hover);
-        buton.setHorizontalAlignment(SwingConstants.LEFT);
-        buton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
-        buton.setPreferredSize(new Dimension(200, 34));
+        buton.setPreferredSize(new Dimension(buton.getPreferredSize().width + 10, 36));
         return buton;
     }
 
+    // Açık renkli buton, yazısı koyu turkuaz
     private ButonTasarimi ikincilMenuButonu(String metin) {
         ButonTasarimi buton = menuButonu(metin, Tema.TURKUAZ_ACIK, Tema.TURKUAZ_ACIK_HOVER);
         buton.setForeground(Tema.TURKUAZ_KOYU);
         return buton;
     }
 
+    // Zemini menüyle aynı buton, fare üzerine gelince açık renk olur
+    private ButonTasarimi yaziMenuButonu(String metin) {
+        ButonTasarimi buton = menuButonu(metin, Tema.MENU_ARKA_PLAN, Tema.TURKUAZ_ACIK);
+        buton.setForeground(Tema.METIN_ANA);
+        return buton;
+    }
+
+    // Buton gruplarını ayıran ince dikey çizgi
+    private JPanel ayiriciCizgi() {
+        JPanel cizgi = new JPanel();
+        cizgi.setBackground(Tema.KART_KENARLIK);
+        cizgi.setPreferredSize(new Dimension(1, 24));
+        return cizgi;
+    }
+
     // Ana içerik
 
     private JPanel anaIcerikOlustur() {
-        JPanel icerik = new JPanel(new BorderLayout(0, 16));
+        JPanel icerik = new JPanel(new BorderLayout(0, 14));
         icerik.setOpaque(false);
-        icerik.setBorder(new EmptyBorder(20, 20, 14, 20));
+        icerik.setBorder(new EmptyBorder(16, 20, 12, 20));
 
+        // Ortada hasta tablosu, sağında doktor doluluk paneli
+        dolulukPaneli = new DoktorDolulukPaneli(yonetici.getDoktorlar());
+        JPanel orta = new JPanel(new BorderLayout(14, 0));
+        orta.setOpaque(false);
+        orta.add(tabloKartiOlustur(), BorderLayout.CENTER);
+        orta.add(dolulukPaneli, BorderLayout.EAST);
+        icerik.add(orta, BorderLayout.CENTER);
+
+        // Altta istatistik kartları
+        lblKpiBekleyen = new JLabel("0");
+        lblKpiKirmizi = new JLabel("0");
+        lblKpiMuayenede = new JLabel("0");
+        lblKpiDoluluk = new JLabel("%0");
+        JPanel kpiPaneli = new JPanel(new GridLayout(1, 4, 14, 0));
+        kpiPaneli.setOpaque(false);
+        kpiPaneli.add(kpiKartiOlustur("Sırada bekleyen hasta", lblKpiBekleyen, Tema.MAVI));
+        kpiPaneli.add(kpiKartiOlustur("Kırmızı alanda bekleyen", lblKpiKirmizi, Tema.KIRMIZI));
+        kpiPaneli.add(kpiKartiOlustur("Muayenedeki hasta", lblKpiMuayenede, Tema.TURKUAZ));
+        kpiPaneli.add(kpiKartiOlustur("Genel doktor doluluğu", lblKpiDoluluk, Tema.YESIL));
+
+        // En altta son işlem yazısı ve kırmızı alan uyarısı
+        lblDurumCubugu = ArayuzYardimcisi.etiketOlustur(" ", Tema.NORMAL, Tema.METIN_IKINCIL);
+        lblKritikUyari = ArayuzYardimcisi.etiketOlustur("Kırmızı alanda bekleyen hasta var!",
+                Tema.KALIN, Tema.KIRMIZI);
+        lblKritikUyari.setVisible(false);
+
+        JPanel durumSatiri = new JPanel(new BorderLayout(16, 0));
+        durumSatiri.setOpaque(false);
+        durumSatiri.add(lblDurumCubugu, BorderLayout.CENTER);
+        durumSatiri.add(lblKritikUyari, BorderLayout.EAST);
+
+        JPanel alt = new JPanel(new BorderLayout(0, 10));
+        alt.setOpaque(false);
+        alt.add(kpiPaneli, BorderLayout.NORTH);
+        alt.add(durumSatiri, BorderLayout.SOUTH);
+        icerik.add(alt, BorderLayout.SOUTH);
+        return icerik;
+    }
+
+    // Kartta sayı solda, açıklaması sağında
+    private KartPanelTasarimi kpiKartiOlustur(String baslik, JLabel degerEtiketi, Color renk) {
+        KartPanelTasarimi kart = new KartPanelTasarimi(14);
+        kart.setLayout(new BorderLayout(14, 0));
+        kart.setBorder(new EmptyBorder(8, 20, 8, 20));
+        degerEtiketi.setFont(Tema.KPI_SAYI);
+        degerEtiketi.setForeground(renk);
+        kart.add(degerEtiketi, BorderLayout.WEST);
+        kart.add(ArayuzYardimcisi.etiketOlustur(baslik, Tema.NORMAL, Tema.METIN_IKINCIL), BorderLayout.CENTER);
+        return kart;
+    }
+
+    // Tablonun üstündeki başlık, arama kutusu ve filtre
+    private JPanel tabloBasligiOlustur() {
         JPanel basliklar = new JPanel(new GridLayout(2, 1, 0, 2));
         basliklar.setOpaque(false);
-        basliklar.add(ArayuzYardimcisi.etiketOlustur("Hasta Listesi", Tema.BASLIK_BUYUK, Tema.METIN_ANA));
+        basliklar.add(ArayuzYardimcisi.etiketOlustur("Hasta Listesi", Tema.BASLIK_ORTA, Tema.METIN_ANA));
         basliklar.add(ArayuzYardimcisi.etiketOlustur("Hastalar aciliyete göre sıralanır. Detay için satıra çift tıklayın.",
                 Tema.KUCUK, Tema.METIN_IKINCIL));
 
@@ -227,7 +309,7 @@ public class AnaPencere extends JFrame {
         ArayuzYardimcisi.comboStiliAyarla(cmbFiltre);
         cmbFiltre.addActionListener(e -> tabloyuDoldur());
 
-        JPanel filtrePaneli = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 6));
+        JPanel filtrePaneli = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 4));
         filtrePaneli.setOpaque(false);
         filtrePaneli.add(ArayuzYardimcisi.etiketOlustur("Ara:", Tema.KALIN, Tema.METIN_IKINCIL));
         filtrePaneli.add(txtArama);
@@ -235,55 +317,10 @@ public class AnaPencere extends JFrame {
 
         JPanel baslikSatiri = new JPanel(new BorderLayout());
         baslikSatiri.setOpaque(false);
+        baslikSatiri.setBorder(new EmptyBorder(2, 6, 0, 0));
         baslikSatiri.add(basliklar, BorderLayout.WEST);
         baslikSatiri.add(filtrePaneli, BorderLayout.EAST);
-
-        lblKpiBekleyen = new JLabel("0");
-        lblKpiKirmizi = new JLabel("0");
-        lblKpiMuayenede = new JLabel("0");
-        lblKpiDoluluk = new JLabel("%0");
-        JPanel kpiPaneli = new JPanel(new GridLayout(1, 4, 14, 0));
-        kpiPaneli.setOpaque(false);
-        kpiPaneli.add(kpiKartiOlustur("SIRADA BEKLEYEN", lblKpiBekleyen, Tema.MAVI));
-        kpiPaneli.add(kpiKartiOlustur("KIRMIZI ALAN", lblKpiKirmizi, Tema.KIRMIZI));
-        kpiPaneli.add(kpiKartiOlustur("MUAYENEDE", lblKpiMuayenede, Tema.TURKUAZ));
-        kpiPaneli.add(kpiKartiOlustur("GENEL DOLULUK", lblKpiDoluluk, Tema.YESIL));
-
-        JPanel ust = new JPanel(new BorderLayout(0, 14));
-        ust.setOpaque(false);
-        ust.add(baslikSatiri, BorderLayout.NORTH);
-        ust.add(kpiPaneli, BorderLayout.CENTER);
-        icerik.add(ust, BorderLayout.NORTH);
-
-        dolulukPaneli = new DoktorDolulukPaneli(yonetici.getDoktorlar());
-        JPanel orta = new JPanel(new BorderLayout(14, 0));
-        orta.setOpaque(false);
-        orta.add(tabloKartiOlustur(), BorderLayout.CENTER);
-        orta.add(dolulukPaneli, BorderLayout.EAST);
-        icerik.add(orta, BorderLayout.CENTER);
-
-        lblDurumCubugu = ArayuzYardimcisi.etiketOlustur(" ", Tema.NORMAL, Tema.METIN_IKINCIL);
-        lblKritikUyari = ArayuzYardimcisi.etiketOlustur("Kırmızı alanda bekleyen hasta var!",
-                Tema.KALIN, Tema.KIRMIZI);
-        lblKritikUyari.setVisible(false);
-
-        JPanel altSatir = new JPanel(new BorderLayout(16, 0));
-        altSatir.setOpaque(false);
-        altSatir.add(lblDurumCubugu, BorderLayout.CENTER);
-        altSatir.add(lblKritikUyari, BorderLayout.EAST);
-        icerik.add(altSatir, BorderLayout.SOUTH);
-        return icerik;
-    }
-
-    private KartPanelTasarimi kpiKartiOlustur(String baslik, JLabel degerEtiketi, Color renk) {
-        KartPanelTasarimi kart = new KartPanelTasarimi(14);
-        kart.setLayout(new BorderLayout(0, 4));
-        kart.setBorder(new EmptyBorder(12, 18, 12, 18));
-        kart.add(ArayuzYardimcisi.etiketOlustur(baslik, Tema.KUCUK_KALIN, Tema.METIN_IKINCIL), BorderLayout.NORTH);
-        degerEtiketi.setFont(Tema.KPI_SAYI);
-        degerEtiketi.setForeground(renk);
-        kart.add(degerEtiketi, BorderLayout.CENTER);
-        return kart;
+        return baslikSatiri;
     }
 
     private KartPanelTasarimi tabloKartiOlustur() {
@@ -326,9 +363,11 @@ public class AnaPencere extends JFrame {
             }
         });
 
+        // Kartın üstünde başlık ve arama, altında tablo
         KartPanelTasarimi kart = new KartPanelTasarimi(16);
-        kart.setLayout(new BorderLayout());
+        kart.setLayout(new BorderLayout(0, 10));
         kart.setBorder(new EmptyBorder(12, 12, 12, 12));
+        kart.add(tabloBasligiOlustur(), BorderLayout.NORTH);
         kart.add(tablo.kaydirmaPaneliOlustur(), BorderLayout.CENTER);
         return kart;
     }
@@ -609,13 +648,15 @@ public class AnaPencere extends JFrame {
         if (vitalZamanlayici.isRunning()) {
             vitalZamanlayici.stop();
             btnVitalIzleme.setText("Canlı İzleme: Kapalı");
-            btnVitalIzleme.renkGuncelle(Tema.MAVI, Tema.MAVI_HOVER);
+            btnVitalIzleme.renkGuncelle(Tema.TURKUAZ_ACIK, Tema.TURKUAZ_ACIK_HOVER);
+            btnVitalIzleme.setForeground(Tema.TURKUAZ_KOYU);
             yonetici.islemKaydet("Canlı vital izleme durduruldu.");
             durumGuncelle("Canlı izleme kapatıldı.", Tema.METIN_IKINCIL);
         } else {
             vitalZamanlayici.start();
             btnVitalIzleme.setText("Canlı İzleme: Açık");
-            btnVitalIzleme.renkGuncelle(Tema.KIRMIZI, Tema.KIRMIZI_HOVER);
+            btnVitalIzleme.renkGuncelle(Tema.YESIL, Tema.YESIL_HOVER);
+            btnVitalIzleme.setForeground(Tema.BEYAZ);
             yonetici.islemKaydet("Canlı vital izleme başlatıldı.");
             durumGuncelle("Canlı izleme açık, her 3 saniyede bir saatlik ölçüm yapılıyor.", Tema.METIN_IKINCIL);
         }

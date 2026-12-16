@@ -15,6 +15,14 @@ public class VitalBulgular {
     public static final int AGRI_MIN = 0;
     public static final int AGRI_MAX = 10;
 
+    // Canlı izlemede değerlerin kalacağı gerçekçi aralık
+    public static final double IZLEME_ATES_MIN = 34.5;
+    public static final double IZLEME_ATES_MAX = 41.5;
+    public static final int IZLEME_NABIZ_MIN = 40;
+    public static final int IZLEME_NABIZ_MAX = 170;
+    public static final int IZLEME_SPO2_MIN = 82;
+    public static final int IZLEME_SPO2_MAX = 100;
+
     private double ates;               // °C
     private int nabiz;                 // atım / dakika
     private int oksijenSaturasyonu;    // SpO2 (%)
